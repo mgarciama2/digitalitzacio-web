@@ -1,0 +1,290 @@
+:root {
+    --primari: #17694a;
+    --primari-clar: #e3f0ea;
+    --secundari: #1a4fc4;
+    --gris: #c9d1d8;
+    --gris-text: #52606b;
+    --blanc: #ffffff;
+    --negre: #17212b;
+}
+
+html {
+    font-size: 62.5%; /* 1rem = 10px */
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.7rem;
+    line-height: 1.6;
+    color: var(--negre);
+    background-color: var(--blanc);
+    /* El peu sempre queda a baix, encara que la pàgina sigui curta */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--secundari);
+    outline-offset: 3px;
+}
+
+/* Utilitats */
+.contenidor {
+    width: 90%;
+    max-width: 112rem;
+    margin: 0 auto;
+}
+
+.bg-primari {
+    background-color: var(--primari);
+}
+
+/* Capçalera */
+.titol {
+    width: 90%;
+    max-width: 112rem;
+    margin: 0 auto;
+    padding: 4.8rem 0 3.2rem;
+    color: var(--secundari);
+    font-size: clamp(4rem, 9vw, 8.8rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.titol span {
+    display: block;
+    margin-top: 1.2rem;
+    color: var(--primari);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+/* Navegació */
+.navegacio-principal {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.navegacio-principal a {
+    padding: 1.4rem 1.8rem;
+    color: var(--blanc);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.navegacio-principal a:hover {
+    background-color: var(--secundari);
+}
+
+.navegacio-principal a.actiu {
+    background-color: var(--secundari);
+}
+
+.navegacio-principal a:focus-visible {
+    outline-color: var(--blanc);
+    outline-offset: -5px;
+}
+
+/* Contingut */
+main h2 {
+    margin: 0 0 1.6rem;
+    color: var(--secundari);
+    font-size: 3.2rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+main section {
+    padding-top: 7.2rem;
+}
+
+main section > p {
+    max-width: 62ch;
+    margin: 0;
+}
+
+.presentacio p {
+    max-width: 34ch;
+    text-wrap: balance;
+    font-size: clamp(2.2rem, 3.2vw, 3.2rem);
+    line-height: 1.35;
+}
+
+/* Llista dels cinc temes */
+.temes {
+    margin: 3.2rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--gris);
+}
+
+.temes li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 2.4rem;
+    align-items: baseline;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--gris);
+    transition: background-color 0.15s;
+}
+
+.temes li:hover {
+    background-color: var(--primari-clar);
+}
+
+.temes a {
+    color: var(--negre);
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Tota la fila es pot clicar, no només el text */
+.temes a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.temes li:hover a {
+    color: var(--primari);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.temes span {
+    color: var(--gris-text);
+}
+
+/* Els tres nivells: una escala, cada graó més alt que l'anterior */
+.nivells {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    margin: 4rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: nivell;
+}
+
+.nivells li {
+    counter-increment: nivell;
+    padding: 2.4rem;
+}
+
+.nivells li::before {
+    content: counter(nivell);
+    display: block;
+    margin-bottom: 1.6rem;
+    font-size: 5.6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.nivells li:nth-child(1) {
+    min-height: 34rem;
+    background-color: var(--primari-clar);
+}
+
+.nivells li:nth-child(2) {
+    min-height: 42rem;
+    background-color: var(--primari);
+    color: var(--blanc);
+}
+
+.nivells li:nth-child(3) {
+    min-height: 50rem;
+    background-color: var(--secundari);
+    color: var(--blanc);
+}
+
+.nivells strong {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 2.2rem;
+    line-height: 1.25;
+}
+
+.exemple {
+    margin: 1.6rem 0 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid currentColor;
+}
+
+/* Pàgines dels temes */
+.pagina-tema {
+    padding-top: 7.2rem;
+}
+
+.pagina-tema h2 {
+    max-width: 18ch;
+    font-size: clamp(3.2rem, 5vw, 5.2rem);
+}
+
+.pagina-tema p {
+    margin: 0;
+    color: var(--gris-text);
+}
+
+/* Peu */
+footer {
+    border-top: 1px solid var(--gris);
+    margin-top: 4rem;
+    text-align: center;
+}
+
+footer.contenidor {
+    margin-top: auto;
+    padding: 2.4rem 0;
+    color: var(--gris-text);
+    font-size: 1.5rem;
+}
+
+main {
+    padding-bottom: 8rem;
+}
+
+/* Mòbil */
+@media (max-width: 768px) {
+    .titol {
+        padding: 3.2rem 0 2.4rem;
+    }
+
+    .navegacio-principal a {
+        padding: 1.2rem 1.4rem;
+    }
+
+    main section,
+    .pagina-tema {
+        padding-top: 4.8rem;
+    }
+
+    .temes li {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .nivells {
+        grid-template-columns: 1fr;
+    }
+
+    .nivells li:nth-child(n) {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
